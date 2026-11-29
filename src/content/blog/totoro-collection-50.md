@@ -6,7 +6,7 @@ heroImage: ''
 cardImage: '/images/img_1792829549629_ilwjs.webp'
 category: 'コレクション'
 room: ''
-articleType: 'review'
+articleType: 'tokushu'
 showInLatest: true
 showInPopular: false
 showInReview: false

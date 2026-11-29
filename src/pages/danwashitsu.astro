@@ -15,8 +15,9 @@ const allPosts = (await getCollection('blog'))
 	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 const guidePosts = allPosts.filter((p) => p.data.articleType === 'guide');
-const tokushuPosts = allPosts.filter(
-	(p) => ['tokushu', 'hikaku', 'matome'].includes(p.data.articleType ?? '') && !p.data.room,
+// 特集・比較・まとめは、部屋に入っている記事も談話室の「特集」に並べる（部屋のページにも出る）
+const tokushuPosts = allPosts.filter((p) =>
+	['tokushu', 'hikaku', 'matome'].includes(p.data.articleType ?? ''),
 );
 const zatsudanPosts = allPosts.filter((p) => p.data.articleType === 'zatsudan');
 
