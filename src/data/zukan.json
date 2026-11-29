@@ -414,5 +414,17 @@
     "roomSlug": "パズル",
     "simple": true,
     "price": 1540
+  },
+  {
+    "id": "goods-22",
+    "image": "/images/img_1792829549120_ng55w.webp",
+    "name": "特大トトロ",
+    "comment": "",
+    "reviewLink": "/blog/20260506",
+    "affiliateLink": "",
+    "room": "ぬいぐるみの部屋",
+    "roomSlug": "nuigurumi",
+    "simple": true,
+    "price": null
   }
 ]
