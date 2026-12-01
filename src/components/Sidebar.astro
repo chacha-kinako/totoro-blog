@@ -14,7 +14,7 @@ const ghibliWorks = worksWithPosts(allPosts);
 ---
 
 <aside class="sidebar">
-	<WoodenSign title="プロフィール" icon="profile" color="orange" moreHref="/about" moreLabel="自己紹介を見る">
+	<WoodenSign title="プロフィール" icon="profile" color="orange" moreHref="/about/" moreLabel="自己紹介を見る">
 		<a href="/about/" class="sb-profile">
 			<span class="sb-profile__avatar">🏠</span>
 			<span class="sb-profile__text">
@@ -23,7 +23,7 @@ const ghibliWorks = worksWithPosts(allPosts);
 		</a>
 	</WoodenSign>
 
-	<WoodenSign title="最新記事" icon="article" color="wood" open moreHref="/blog/latest">
+	<WoodenSign title="最新記事" icon="article" color="wood" open moreHref="/blog/latest/">
 		<ul class="sb-list">
 			{latestPosts.map(post => (
 				<li><a href={`/blog/${post.id}/`} class="sb-link">{post.data.title}</a></li>
@@ -31,7 +31,7 @@ const ghibliWorks = worksWithPosts(allPosts);
 		</ul>
 	</WoodenSign>
 
-	<WoodenSign title="人気記事" icon="heart" color="mustard" open moreHref={popularPosts.length > 0 ? '/blog/popular' : undefined}>
+	<WoodenSign title="人気記事" icon="heart" color="mustard" open moreHref={popularPosts.length > 0 ? '/blog/popular/' : undefined}>
 		<ul class="sb-list">
 			{popularPosts.length > 0 ? popularPosts.map((post, i) => (
 				<li class="sb-ranked">
@@ -45,10 +45,10 @@ const ghibliWorks = worksWithPosts(allPosts);
 	</WoodenSign>
 
 	{ghibliWorks.length > 0 && (
-		<WoodenSign title="作品別" icon="work" color="blue" moreHref="/works">
+		<WoodenSign title="作品別" icon="work" color="blue" moreHref="/works/">
 			<ul class="sb-list">
 				{ghibliWorks.map(w => (
-					<li><a href={`/works/${encodeURIComponent(w.name)}`} class="sb-link">{w.icon} {w.name}</a></li>
+					<li><a href={`/works/${encodeURIComponent(w.name)}/`} class="sb-link">{w.icon} {w.name}</a></li>
 				))}
 			</ul>
 		</WoodenSign>

@@ -334,7 +334,7 @@ const rooms = getZukanRooms().map((r) => ({ slug: r.slug, name: r.short, base: r
 					</div>
 					{items.map((item) => (
 						<div class="zukan-card" data-search={(item.name ?? '').toLowerCase()}>
-							<a class="zukan-card__main" href={item.reviewLink || '/zukan/'}>
+							<a class="zukan-card__main" href={item.reviewLink ? item.reviewLink.replace(/\/?$/, '/') : '/zukan/'}>
 								<div class="zukan-card__img">
 									<img src={item.image} alt={item.name ?? 'グッズ画像'} loading="lazy" />
 								</div>
@@ -361,7 +361,7 @@ const rooms = getZukanRooms().map((r) => ({ slug: r.slug, name: r.short, base: r
 					{rooms.map((r) => (
 						<li>
 							<a
-								href={`/zukan/${r.slug}`}
+								href={`/zukan/${r.slug}/`}
 								class={`room-door${currentRoom === r.slug ? ' room-door--active' : ''}`}
 							>
 								<CrayonDoor slug={`side-${r.slug}`} label={r.name} base={r.base} dark={r.dark} />

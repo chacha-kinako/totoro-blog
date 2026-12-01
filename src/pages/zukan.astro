@@ -266,7 +266,7 @@ const genteiDoors = getGenteiDoors();
 			<div class="room-section__inner">
 				<div class="room-grid">
 					{rooms.map((room) => (
-						<a class="room-card" href={`/zukan/${room.slug}`}>
+						<a class="room-card" href={`/zukan/${room.slug}/`}>
 							<CrayonDoor slug={`top-${room.slug}`} label={room.short} base={room.base} dark={room.dark} />
 							<span class="room-card__enter">部屋に入る →</span>
 						</a>
@@ -283,7 +283,7 @@ const genteiDoors = getGenteiDoors();
 								<span class="room-card__enter">扉をひらく →</span>
 							</a>
 						))}
-						<a class="room-card" href={`/zukan/${ALL_ROOM.slug}`}>
+						<a class="room-card" href={`/zukan/${ALL_ROOM.slug}/`}>
 							<CrayonDoor slug={`top-${ALL_ROOM.slug}`} label={ALL_ROOM.short} base={ALL_ROOM.base} dark={ALL_ROOM.dark} />
 							<span class="room-card__enter">部屋に入る →</span>
 						</a>

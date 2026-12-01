@@ -184,7 +184,7 @@ const roomsSignImage = siteConfig.hero?.roomsSignImage ?? '';
 				) : (
 					<div class="room-grid">
 						{rooms.map((room) => (
-							<a class="room-card" href={`/room/${room.slug}`}>
+							<a class="room-card" href={`/room/${room.slug}/`}>
 								<CrayonDoor slug={`rooms-${room.slug}`} label={room.name.replace('の部屋', '')} base={room.color || '#F5C845'} dark={room.color || '#D19E1D'} />
 								<span class="room-card__enter">部屋に入る →</span>
 							</a>
