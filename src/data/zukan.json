@@ -426,5 +426,16 @@
     "roomSlug": "nuigurumi",
     "simple": true,
     "price": null
+  },
+  {
+    "id": "goods-331",
+    "image": "/images/img_1796302115269_zk331.webp",
+    "name": "キキへの伝言　オルゴール",
+    "comment": "",
+    "reviewLink": "/blog/20261201/",
+    "affiliateLink": "https://af.moshimo.com/af/c/click?a_id=5714628&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fdonguri%2F10012808%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fdonguri%2Fi%2F10012808%2F",
+    "room": "置物の部屋",
+    "roomSlug": "toki",
+    "price": 12100
   }
 ]
