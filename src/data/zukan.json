@@ -437,5 +437,17 @@
     "room": "置物の部屋",
     "roomSlug": "toki",
     "price": 12100
+  },
+  {
+    "id": "goods-417",
+    "image": "/images/img_1796301918158_zb3gk.webp",
+    "name": "ぬいぐるみ「お正月」小トトロ",
+    "comment": "",
+    "reviewLink": "/blog/20261203/",
+    "affiliateLink": "https://af.moshimo.com/af/c/click?a_id=5714628&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fdonguri%2F10003373%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fdonguri%2Fi%2F10003373%2F",
+    "affiliateAlt": true,
+    "room": "ぬいぐるみの部屋",
+    "roomSlug": "nuigurumi",
+    "price": 2200
   }
 ]
