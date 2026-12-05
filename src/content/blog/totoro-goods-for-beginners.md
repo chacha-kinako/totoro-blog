@@ -42,6 +42,10 @@ showInWorks: ['となりのトトロ']
 
 迷ったらまずこれを買えば間違いありません。
 
+詳しいレビューはこちら！
+
+<a href="/blog/20261205/" style="display:block;border:1.5px solid #e2d9cf;border-radius:12px;padding:14px 18px;text-decoration:none;color:#333;background:#f8f6f3;margin:16px 0;font-weight:700;font-size:0.95rem;transition:background 0.15s" data-block="internal-link">📄 迷ったらまずこのコ！王道トトロ（小包持ち大トトロ）ぬいぐるみレビュー｜今もふわふわな我が家のスタンダードトトロ</a>
+
 ### ② 実用性で選ぶなら｜小トトロクッション
 
 **結論：使える＋かわいいで満足度高い**
