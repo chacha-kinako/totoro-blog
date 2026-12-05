@@ -449,5 +449,17 @@
     "room": "ぬいぐるみの部屋",
     "roomSlug": "nuigurumi",
     "price": 2200
+  },
+  {
+    "id": "goods-17",
+    "image": "/images/img_1796478000017_zk17.webp",
+    "name": "ぬいぐるみ 小包持ち大トトロ",
+    "comment": "",
+    "reviewLink": "/blog/20261205/",
+    "affiliateLink": "https://af.moshimo.com/af/c/click?a_id=5714628&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Futu-wa%2Fk-6868%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Futu-wa%2Fi%2Fk-6868%2F",
+    "affiliateAlt": true,
+    "room": "ぬいぐるみの部屋",
+    "roomSlug": "nuigurumi",
+    "price": null
   }
 ]
