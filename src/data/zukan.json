@@ -472,5 +472,17 @@
     "room": "ぬいぐるみの部屋",
     "roomSlug": "nuigurumi",
     "price": 3080
+  },
+  {
+    "id": "goods-18",
+    "image": "/images/img_1796477238930_ecA86.webp",
+    "name": "ぬいぐるみ 小包持ち大トトロ",
+    "comment": "",
+    "reviewLink": "/blog/20261205/",
+    "affiliateLink": "",
+    "room": "ぬいぐるみの部屋",
+    "roomSlug": "nuigurumi",
+    "simple": true,
+    "price": null
   }
 ]
