@@ -461,5 +461,17 @@
     "room": "ぬいぐるみの部屋",
     "roomSlug": "nuigurumi",
     "price": null
+  },
+  {
+    "id": "goods-419",
+    "image": "/images/img_1796560000060_ecA87.webp",
+    "name": "ふんわりお手玉 Mサイズ 大トトロ 桜（2024）",
+    "comment": "",
+    "reviewLink": "/blog/20261206/",
+    "affiliateLink": "",
+    "room": "ぬいぐるみの部屋",
+    "roomSlug": "nuigurumi",
+    "simple": true,
+    "price": 3080
   }
 ]
