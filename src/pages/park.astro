@@ -10,7 +10,7 @@ import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import Sidebar from '../components/Sidebar.astro';
 import { SITE_TITLE } from '../consts';
-import { isParkPost } from '../works';
+import { isKoboPost, isParkPost } from '../works';
 
 const parkPosts = (await getCollection('blog'))
 	.filter((p) => isParkPost(p))
@@ -25,6 +25,8 @@ const sections = [
 	{ key: 'travel', icon: '🚶', title: '旅行記', posts: travelPosts, empty: '旅行記はただいま準備中です。少しまってね！' },
 	{ key: 'guide', icon: '🗺', title: '回り方・準備のコツ', posts: parkPosts.filter((p) => p.data.articleType === 'guide'), empty: '' },
 	{ key: 'kozukai', icon: '💰', title: 'おこづかい帳', posts: parkPosts.filter((p) => p.data.articleType === 'kozukai'), empty: '' },
+	// 🔨 工房の記事（自作グッズ・飾り方など）で「ジブリパーク」にもチェックしたもの（例：パーク双六の自作）
+	{ key: 'kobo', icon: '🔨', title: '手作りしたパークのもの', posts: parkPosts.filter((p) => isKoboPost(p)), empty: '' },
 	{ key: 'other', icon: '💬', title: 'パークのおしゃべり', posts: parkPosts.filter((p) => ['zatsudan', 'other', ''].includes(p.data.articleType ?? '')), empty: '' },
 ].filter((s) => s.posts.length > 0 || s.empty);
 

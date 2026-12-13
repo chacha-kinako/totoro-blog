@@ -8,6 +8,8 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import siteConfig from '../data/site-config.json';
 import showcaseData from '../data/showcase.json';
 import fs from 'node:fs';
+import { getCollection } from 'astro:content';
+import { isKoboPost } from '../works';
 
 type ShowcaseEntry = { rank: number; slug: string; title: string; cardImage: string };
 
@@ -16,6 +18,8 @@ const exteriorImage = siteConfig.hero?.homeHeroImage || siteConfig.hero?.exterio
 const showcase = (showcaseData as ShowcaseEntry[]).sort((a, b) => a.rank - b.rank);
 // ジブリパークの看板画像は public/images/park-sign.png を置けば自動で切り替わる（無いあいだは文字の看板）
 const hasParkSign = fs.existsSync('public/images/park-sign.png');
+// 🔨 工房の看板は、工房の記事が1本以上公開されてから出す（6枚になったら3枚×2段に並べる）
+const hasKobo = (await getCollection('blog')).some((p) => isKoboPost(p));
 
 // ビルド時点の季節（表示後にJSで現在の月に合わせて切り替える）
 const month = new Date().getMonth() + 1;
@@ -433,7 +437,7 @@ const seasonDisplay = (s: string) => (s === defaultSeason ? '' : 'display:none')
 			overflow: hidden;
 		}
 
-		/* ── 4本柱：看板画像を横一列（スクロールなしで収まる） ── */
+		/* ── 柱の看板画像：5枚までは横一列・6枚は3枚×2段 ── */
 		.pillar-signs {
 			display: flex;
 			justify-content: center;
@@ -448,6 +452,13 @@ const seasonDisplay = (s: string) => (s === defaultSeason ? '' : 'display:none')
 			display: block;
 			transition: transform 0.2s, filter 0.2s;
 		}
+		/* 6枚のときは3枚×2段（1列に6枚だと看板の文字が小さくなりすぎる） */
+		.pillar-signs--six {
+			flex-wrap: wrap;
+			max-width: 760px;
+			margin: 0 auto;
+		}
+		.pillar-signs--six .pillar-sign { flex: 0 1 calc((100% - 2.2em) / 3); }
 		.pillar-sign:hover {
 			transform: translateY(-4px);
 			text-decoration: none;
@@ -885,6 +896,7 @@ const seasonDisplay = (s: string) => (s === defaultSeason ? '' : 'display:none')
 		<a href="/rooms/" class="quick-nav__btn quick-nav__btn--fill">部屋</a>
 		<a href="/kozukai/" class="quick-nav__btn quick-nav__btn--fill">お小遣い帳</a>
 		<a href="/park/" class="quick-nav__btn quick-nav__btn--fill">ジブリパーク</a>
+		{hasKobo && <a href="/kobo/" class="quick-nav__btn quick-nav__btn--fill">工房</a>}
 		<a href="/blog/latest/" class="quick-nav__btn">最新記事</a>
 		<a href="/blog/popular/" class="quick-nav__btn">人気記事</a>
 		<a href="/about/" class="quick-nav__btn">プロフィール</a>
@@ -894,10 +906,10 @@ const seasonDisplay = (s: string) => (s === defaultSeason ? '' : 'display:none')
 	<div class="page-outer">
 		<main class="page-main">
 
-			<!-- 5本柱：看板画像を横一列で -->
+			<!-- 柱の看板（図書室・グッズ部屋・おこづかい帳・談話室・ジブリパーク・工房） -->
 			<section class="home-section home-section--alt" id="entrances">
 				<div class="home-section__inner">
-					<div class="pillar-signs">
+					<div class={hasKobo ? 'pillar-signs pillar-signs--six' : 'pillar-signs'}>
 						<a href="/zukan/" class="pillar-sign">
 							<img src="/images/toshoshitsu-sign.png" alt="📚 図書室" loading="lazy" />
 						</a>
@@ -921,6 +933,11 @@ const seasonDisplay = (s: string) => (s === defaultSeason ? '' : 'display:none')
 								</span>
 							)}
 						</a>
+						{hasKobo && (
+							<a href="/kobo/" class="pillar-sign">
+								<img src="/images/kobo-sign.png" alt="🔨 工房" loading="lazy" />
+							</a>
+						)}
 					</div>
 				</div>
 			</section>

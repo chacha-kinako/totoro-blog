@@ -35,3 +35,19 @@ export const PARK_WORK = 'ジブリパーク';
 export function isParkPost(p: { data: { showInWorks?: string[] } }): boolean {
 	return Array.isArray(p.data.showInWorks) && p.data.showInWorks.includes(PARK_WORK);
 }
+
+// ── 🔨 工房の柱（ヘッダーの「工房」・/kobo/） ──
+// けんの記事：自作グッズ・おうち（注文住宅）紹介・飾り方。記事タイプで見分ける（管理室の掲載先ボタンでつける）。
+// 工房の記事は談話室には出ない（談話室は guide/tokushu/hikaku/matome/zatsudan だけ）。
+// 「ジブリパーク」にもチェックした記事（例：パーク双六の自作）は、工房とパークの両方に出る。
+// 工房の記事が1本も無いあいだは、メニュー・ホームの看板・/kobo/ のページを出さない（空の部屋を見せない）。
+export const KOBO_SECTIONS = [
+	{ type: 'jisaku', icon: '🔨', title: '自作グッズ' },
+	{ type: 'ouchi', icon: '🏠', title: 'おうち紹介' },
+	{ type: 'kazari', icon: '🖼', title: '飾り方のヒミツ' },
+] as const;
+const KOBO_TYPES: readonly string[] = KOBO_SECTIONS.map((s) => s.type);
+
+export function isKoboPost(p: { data: { articleType?: string } }): boolean {
+	return KOBO_TYPES.includes(p.data.articleType ?? '');
+}

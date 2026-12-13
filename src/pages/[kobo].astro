@@ -1,0 +1,201 @@
+---
+// 🔨 工房の柱：夫（けん）の記事＝自作グッズ・おうち（注文住宅）紹介・飾り方のヒミツ
+// 載る記事 = 記事タイプが jisaku / ouchi / kazari の記事（src/works.ts の isKoboPost・管理室の掲載先ボタン「🔨 工房：…」）
+// 工房の記事が1本も無いあいだは、このページ自体を作らない（ヘッダー・ホームの看板も出ない）
+// そのために、ファイル名を [kobo].astro にして getStaticPaths で「記事があるときだけ /kobo/ を作る」形にしている
+import { getCollection } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+import Sidebar from '../components/Sidebar.astro';
+import { SITE_TITLE } from '../consts';
+import { isKoboPost, KOBO_SECTIONS } from '../works';
+
+export async function getStaticPaths() {
+	const hasKobo = (await getCollection('blog')).some((p) => isKoboPost(p));
+	return hasKobo ? [{ params: { kobo: 'kobo' } }] : [];
+}
+
+const koboPosts = (await getCollection('blog'))
+	.filter((p) => isKoboPost(p))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const sections = KOBO_SECTIONS.map((s) => ({
+	...s,
+	posts: koboPosts.filter((p) => p.data.articleType === s.type),
+})).filter((s) => s.posts.length > 0);
+---
+
+<!doctype html>
+<html lang="ja">
+<head>
+	<BaseHead title={`工房 | ${SITE_TITLE}`} description="夫が作った自作ジブリグッズと、ジブリ好き目線で建てた我が家の紹介、飾り方のヒミツをまとめた場所です。" />
+	<style>
+		.kobo-header {
+			padding: 1.6em 1.2em 0.8em;
+		}
+		.kobo-header__inner {
+			max-width: 1100px;
+			margin: 0 auto;
+			display: flex;
+			align-items: center;
+			gap: 2em;
+		}
+		.kobo-header__sign {
+			width: min(30%, 320px);
+			flex-shrink: 0;
+		}
+		.kobo-header__sign img {
+			width: 100%;
+			height: auto;
+			display: block;
+		}
+		.kobo-header__title {
+			font-family: var(--font-hand);
+			font-size: 1.7em;
+			font-weight: 700;
+			color: var(--text);
+			margin: 0 0 0.3em;
+		}
+		.kobo-header__lead {
+			margin: 0;
+			line-height: 1.9;
+			color: var(--text-muted);
+			font-size: 0.95em;
+		}
+		@media (max-width: 700px) {
+			.kobo-header__inner { flex-direction: column; gap: 1em; text-align: center; }
+			.kobo-header__sign { width: min(60%, 220px); }
+		}
+
+		.page-outer {
+			max-width: 1320px;
+			margin: 0 auto;
+			padding: 0.6em 0.5em 5em 1.5em;
+			display: flex;
+			gap: 4em;
+			align-items: flex-start;
+		}
+		.page-main { flex: 1; min-width: 0; padding: 0 1.5em; }
+
+		.kobo-section { margin-bottom: 2.4em; }
+		.kobo-section__title {
+			font-family: var(--font-hand);
+			font-size: 1.2em;
+			font-weight: 700;
+			color: var(--blue-ink);
+			margin: 0 0 0.8em;
+			padding-bottom: 0.3em;
+			border-bottom: 2px dashed var(--beige);
+		}
+		.kobo-list {
+			display: flex;
+			flex-direction: column;
+			gap: 1em;
+			list-style: none;
+			margin: 0;
+			padding: 0;
+		}
+		.kobo-item {
+			display: flex;
+			gap: 1.2em;
+			align-items: center;
+			background: #fff;
+			border: 2px solid var(--beige-light);
+			border-radius: 20px 16px 22px 14px / 16px 22px 14px 20px;
+			box-shadow: var(--shadow-sm);
+			padding: 0.9em 1.2em;
+			text-decoration: none;
+			color: inherit;
+			transition: transform 0.2s, box-shadow 0.2s;
+		}
+		.kobo-item:hover {
+			transform: translateY(-3px);
+			box-shadow: var(--shadow-hover);
+			text-decoration: none;
+		}
+		.kobo-item__thumb {
+			width: 150px;
+			height: 150px;
+			flex-shrink: 0;
+			border-radius: 12px;
+			object-fit: cover;
+			display: block;
+		}
+		.kobo-item__icon { font-size: 1.8em; flex-shrink: 0; width: 150px; text-align: center; }
+		.kobo-item__date {
+			font-size: 0.7em;
+			color: var(--text-muted);
+			font-weight: 600;
+			margin-bottom: 0.3em;
+		}
+		.kobo-item__title {
+			font-size: 0.94em;
+			font-weight: 700;
+			font-family: var(--font-hand);
+			color: var(--blue-ink);
+			line-height: 1.6;
+			margin: 0;
+		}
+
+		@media (max-width: 860px) {
+			.page-outer { flex-direction: column; padding: 1.8em 1em 4em; gap: 1.5em; }
+			.page-main { padding: 0; }
+		}
+		@media (max-width: 720px) {
+			.kobo-item { gap: 0.9em; padding: 0.7em 0.8em; }
+			.kobo-item__thumb, .kobo-item__icon { width: 112px; height: 112px; }
+		}
+	</style>
+</head>
+<body>
+	<Header />
+	<main>
+		<div class="kobo-header">
+			<div class="kobo-header__inner">
+				<div class="kobo-header__sign">
+					<img src="/images/kobo-sign.png" alt="工房" />
+				</div>
+				<div>
+					<h1 class="kobo-header__title">🔨 工房</h1>
+					<p class="kobo-header__lead">
+						ここは夫の工房です。<br>
+						「売っていないなら作ってしまえ！」の自作ジブリグッズと、
+						ジブリ好き目線で建てた我が家のこと、飾り方のこだわりを、夫がたっぷり語ります。
+					</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="page-outer">
+			<div class="page-main">
+				{sections.map((s) => (
+					<section class="kobo-section">
+						<h2 class="kobo-section__title">{s.icon} {s.title}</h2>
+						<ul class="kobo-list">
+							{s.posts.map((post) => (
+								<li>
+									<a class="kobo-item" href={`/blog/${post.id}/`}>
+										{post.data.cardImage ? (
+											<img class="kobo-item__thumb" src={post.data.cardImage} alt="" loading="lazy" />
+										) : (
+											<span class="kobo-item__icon">{s.icon}</span>
+										)}
+										<span>
+											<p class="kobo-item__date"><FormattedDate date={post.data.pubDate} /></p>
+											<h3 class="kobo-item__title">{post.data.title}</h3>
+										</span>
+									</a>
+								</li>
+							))}
+						</ul>
+					</section>
+				))}
+			</div>
+			<Sidebar />
+		</div>
+	</main>
+	<Footer />
+</body>
+</html>

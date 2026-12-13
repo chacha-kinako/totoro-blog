@@ -3,6 +3,11 @@ import { SITE_TITLE } from '../consts';
 import HeaderLink from './HeaderLink.astro';
 import HandIcon from './HandIcon.astro';
 import CrayonDefs from './CrayonDefs.astro';
+import { getCollection } from 'astro:content';
+import { isKoboPost } from '../works';
+
+// 🔨 工房は、記事が1本以上公開されてからメニューに出す
+const hasKobo = (await getCollection('blog')).some((p) => isKoboPost(p));
 ---
 
 <CrayonDefs />
@@ -24,6 +29,7 @@ import CrayonDefs from './CrayonDefs.astro';
 			<HeaderLink href="/kozukai/"><HandIcon name="tag" size={16} />お小遣い帳</HeaderLink>
 			<HeaderLink href="/danwashitsu/"><HandIcon name="article" size={16} />談話室</HeaderLink>
 			<HeaderLink href="/park/"><HandIcon name="park" size={16} />ジブリパーク</HeaderLink>
+			{hasKobo && <HeaderLink href="/kobo/"><HandIcon name="kobo" size={16} />工房</HeaderLink>}
 			<HeaderLink href="/about/"><HandIcon name="profile" size={16} />プロフィール</HeaderLink>
 			<HeaderLink href="/contact/"><HandIcon name="mail" size={16} />お問い合わせ</HeaderLink>
 		</nav>
