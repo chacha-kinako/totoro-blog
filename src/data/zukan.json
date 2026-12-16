@@ -484,5 +484,29 @@
     "roomSlug": "nuigurumi",
     "simple": true,
     "price": null
+  },
+  {
+    "id": "goods-364",
+    "image": "/images/img_1793630437418_9qjxu.webp",
+    "name": "ミニタオル「メリーゴーランド」",
+    "comment": "",
+    "reviewLink": "/blog/20261216/",
+    "affiliateLink": "",
+    "room": "",
+    "roomSlug": "",
+    "simple": true,
+    "price": 935
+  },
+  {
+    "id": "goods-369",
+    "image": "/images/img_1793630437423_qazsv.webp",
+    "name": "ミニタオル「ネコバスルーム」",
+    "comment": "",
+    "reviewLink": "/blog/20261216/",
+    "affiliateLink": "",
+    "room": "",
+    "roomSlug": "",
+    "simple": true,
+    "price": 935
   }
 ]
