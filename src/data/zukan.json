@@ -508,5 +508,17 @@
     "roomSlug": "",
     "simple": true,
     "price": 935
+  },
+  {
+    "id": "goods-66",
+    "image": "/images/img_1797902091029_ecB94.webp",
+    "name": "ジブリパークネコバス",
+    "comment": "",
+    "reviewLink": "/blog/20261221/",
+    "affiliateLink": "",
+    "room": "ぬいぐるみの部屋",
+    "roomSlug": "nuigurumi",
+    "simple": true,
+    "price": null
   }
 ]
