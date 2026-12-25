@@ -520,5 +520,17 @@
     "roomSlug": "nuigurumi",
     "simple": true,
     "price": null
+  },
+  {
+    "id": "goods-375",
+    "image": "/images/img_1793630437427_gpnem.webp",
+    "name": "ぬいぐるみマスコット「オリジナルネコバス」",
+    "comment": "",
+    "reviewLink": "/blog/20261226/",
+    "affiliateLink": "",
+    "room": "ぬいぐるみの部屋",
+    "roomSlug": "nuigurumi",
+    "simple": true,
+    "price": 1980
   }
 ]
