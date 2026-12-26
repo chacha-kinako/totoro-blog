@@ -1,6 +1,6 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
-import CrayonDoor from '../components/CrayonDoor.astro';
+import BookCover from '../components/BookCover.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { SITE_TITLE } from '../consts';
@@ -154,11 +154,11 @@ const genteiDoors = getGenteiDoors();
 			transform: translateY(-6px);
 			text-decoration: none;
 		}
-		.room-card :global(.crayon-door) {
+		.room-card :global(.book-cover) {
 			filter: drop-shadow(0 4px 7px rgba(120, 90, 50, 0.18));
 			transition: filter 0.2s;
 		}
-		.room-card:hover :global(.crayon-door) {
+		.room-card:hover :global(.book-cover) {
 			filter: drop-shadow(0 8px 13px rgba(120, 90, 50, 0.28));
 		}
 		.room-card__enter {
@@ -267,25 +267,25 @@ const genteiDoors = getGenteiDoors();
 				<div class="room-grid">
 					{rooms.map((room) => (
 						<a class="room-card" href={`/zukan/${room.slug}/`}>
-							<CrayonDoor slug={`top-${room.slug}`} label={room.short} base={room.base} dark={room.dark} />
-							<span class="room-card__enter">部屋に入る →</span>
+							<BookCover slug={room.slug} label={room.short} />
+							<span class="room-card__enter">ひらく →</span>
 						</a>
 					))}
 				</div>
 
 				<div class="gentei-block">
-					<h2 class="gentei-block__title">✨ とくべつな扉</h2>
+					<h2 class="gentei-block__title">✨ とくべつな図鑑</h2>
 					<p class="gentei-block__lead">その場所でしか買えない限定グッズと、ぜんぶのグッズ</p>
 					<div class="room-grid">
 						{genteiDoors.map((d) => (
 							<a class="room-card" href={`/zukan/${d.slug}/`}>
-								<CrayonDoor slug={`top-${d.slug}`} label={d.short} base={d.base} dark={d.dark} />
-								<span class="room-card__enter">扉をひらく →</span>
+								<BookCover slug={d.slug} label={d.short} />
+								<span class="room-card__enter">ひらく →</span>
 							</a>
 						))}
 						<a class="room-card" href={`/zukan/${ALL_ROOM.slug}/`}>
-							<CrayonDoor slug={`top-${ALL_ROOM.slug}`} label={ALL_ROOM.short} base={ALL_ROOM.base} dark={ALL_ROOM.dark} />
-							<span class="room-card__enter">部屋に入る →</span>
+							<BookCover slug={ALL_ROOM.slug} label={ALL_ROOM.short} />
+							<span class="room-card__enter">ひらく →</span>
 						</a>
 					</div>
 				</div>

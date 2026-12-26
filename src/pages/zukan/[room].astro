@@ -1,6 +1,6 @@
 ---
 import BaseHead from '../../components/BaseHead.astro';
-import CrayonDoor from '../../components/CrayonDoor.astro';
+import BookCover from '../../components/BookCover.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
 import { SITE_TITLE } from '../../consts';
@@ -263,15 +263,15 @@ const rooms = getZukanRooms().map((r) => ({ slug: r.slug, name: r.short, base: r
 		.room-door:hover { text-decoration: none; }
 
 		/* 扉SVG（クレヨン手書き風コンポーネント） */
-		.room-door :global(.crayon-door) {
+		.room-door :global(.book-cover) {
 			filter: drop-shadow(0 3px 6px rgba(120, 90, 50, 0.2));
 			transition: filter 0.2s, transform 0.2s;
 		}
-		.room-door:hover :global(.crayon-door) {
+		.room-door:hover :global(.book-cover) {
 			filter: drop-shadow(0 5px 10px rgba(120, 90, 50, 0.3));
 			transform: translateY(-2px);
 		}
-		.room-door--active :global(.crayon-door) {
+		.room-door--active :global(.book-cover) {
 			filter: drop-shadow(0 4px 9px rgba(196, 113, 74, 0.5));
 			transform: scale(1.04);
 		}
@@ -354,9 +354,9 @@ const rooms = getZukanRooms().map((r) => ({ slug: r.slug, name: r.short, base: r
 				</div>
 			</div>
 
-			<!-- 右：部屋の扉 -->
+			<!-- 右：ほかの図鑑 -->
 			<aside class="room-sidebar">
-				<p class="room-sidebar__title">— 部屋を選ぶ —</p>
+				<p class="room-sidebar__title">— 図鑑を選ぶ —</p>
 				<ul class="room-door-list">
 					{rooms.map((r) => (
 						<li>
@@ -364,7 +364,7 @@ const rooms = getZukanRooms().map((r) => ({ slug: r.slug, name: r.short, base: r
 								href={`/zukan/${r.slug}/`}
 								class={`room-door${currentRoom === r.slug ? ' room-door--active' : ''}`}
 							>
-								<CrayonDoor slug={`side-${r.slug}`} label={r.name} base={r.base} dark={r.dark} />
+								<BookCover slug={r.slug} label={r.name} />
 							</a>
 						</li>
 					))}

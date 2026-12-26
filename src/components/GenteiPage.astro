@@ -2,7 +2,7 @@
 // 限定の扉のページ（/zukan/park-gentei/ など）。写真がずらっと並ぶことを優先し、
 // カードは「写真・商品名・値段・お店」だけ。カード全体を押すと記事へ飛ぶ（行き止まりなし）
 import BaseHead from './BaseHead.astro';
-import CrayonDoor from './CrayonDoor.astro';
+import BookCover from './BookCover.astro';
 import Footer from './Footer.astro';
 import Header from './Header.astro';
 import { SITE_TITLE } from '../consts';
@@ -255,7 +255,7 @@ const description = `${door.name}グッズ${cards.length}点を写真で一覧�
 	<Header />
 	<main>
 		<div class="g-header">
-			<span class="g-header__label">ZUKAN ・ 限定の扉</span>
+			<span class="g-header__label">ZUKAN ・ 限定の図鑑</span>
 			<h1 class="g-header__title">{door.emoji} {door.name}</h1>
 			<p class="g-header__lead">{door.lead}</p>
 			<p class="g-header__asof">{cards.length}点 ・ {door.asOf}</p>
@@ -306,15 +306,15 @@ const description = `${door.name}グッズ${cards.length}点を写真で一覧�
 			))}
 
 			<div class="g-more">
-				<p class="g-more__title">— ほかの扉 —</p>
+				<p class="g-more__title">— ほかの図鑑 —</p>
 				<div class="g-more__doors">
 					{otherDoors.map((d) => (
 						<a href={`/zukan/${d.slug}/`}>
-							<CrayonDoor slug={`more-${d.slug}`} label={d.short} base={d.base} dark={d.dark} />
+							<BookCover slug={d.slug} label={d.short} />
 						</a>
 					))}
 					<a href="/zukan/">
-						<CrayonDoor slug="more-zukan" label="図書室" base="#F5C845" dark="#D19E1D" />
+						<BookCover slug="all" label="図書室" />
 					</a>
 				</div>
 			</div>

@@ -1,0 +1,56 @@
+---
+// 図書室の「図鑑の表紙」。部屋（グッズ部屋）の扉と見分けがつくよう、図書室では本の絵を使う。
+// 絵は public/images/zukan-book/（名札は空白）。題名はここで文字として重ねるので、部屋名を変えても絵はそのまま。
+interface Props {
+	slug: string; // 部屋のスラッグ（色と絵柄が決まる）
+	label: string; // 名札に書く名前
+}
+const { slug, label } = Astro.props;
+
+// w,h = 絵の大きさ / x,y = 名札のまんなか
+const BOOKS = {
+	pink: { w: 352, h: 469, x: 198, y: 184 },
+	brown: { w: 347, h: 469, x: 197, y: 180 },
+	blue: { w: 353, h: 469, x: 198, y: 175 },
+	green: { w: 355, h: 469, x: 197, y: 169 },
+	purple: { w: 352, h: 476, x: 197, y: 172 },
+	teal: { w: 347, h: 476, x: 197, y: 171 },
+	orange: { w: 353, h: 476, x: 199, y: 169 },
+	yellow: { w: 355, h: 476, x: 204, y: 167 },
+} as const;
+const BY_SLUG: Record<string, keyof typeof BOOKS> = {
+	nuigurumi: 'pink',
+	figure: 'brown',
+	shokki: 'blue',
+	toki: 'green',
+	magnet: 'purple',
+	パズル: 'teal',
+	'park-gentei': 'orange',
+	all: 'yellow',
+};
+// 新しい部屋が増えたときは、絵が決まるまで黄色の本で出す
+const color = BY_SLUG[slug] ?? 'yellow';
+const b = BOOKS[color];
+const fontSize = Math.min(44, 172 / Math.max(label.length, 1));
+---
+
+<svg class="book-cover" viewBox={`0 0 ${b.w} ${b.h}`} xmlns="http://www.w3.org/2000/svg" role="img" aria-label={`${label}の図鑑`}>
+	<image href={`/images/zukan-book/${color}.webp`} width={b.w} height={b.h}></image>
+	<text
+		x={b.x}
+		y={b.y}
+		transform={`rotate(-3.5 ${b.x} ${b.y})`}
+		text-anchor="middle"
+		dominant-baseline="central"
+		font-size={fontSize}
+		fill="#6B4A26"
+		font-weight="bold"
+		font-family="'Yomogi', 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif">{label}</text>
+</svg>
+
+<style>
+	.book-cover {
+		width: 100%;
+		display: block;
+	}
+</style>
