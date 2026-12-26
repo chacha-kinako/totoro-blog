@@ -10,6 +10,14 @@ export default {
 			url.port = '';
 			return Response.redirect(url.toString(), 301);
 		}
-		return env.ASSETS.fetch(request);
+		const response = await env.ASSETS.fetch(request);
+		// 末尾の「/」が抜けた住所の案内を、一時的（307）から恒久（301）に変える
+		if (response.status === 307) {
+			const to = new URL(response.headers.get('Location') ?? '', url);
+			if (to.origin === url.origin && to.pathname === `${url.pathname}/`) {
+				return Response.redirect(to.toString(), 301);
+			}
+		}
+		return response;
 	},
 };
