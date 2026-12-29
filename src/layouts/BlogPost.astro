@@ -16,6 +16,7 @@ const { title, description, pubDate, updatedDate, cardImage } = Astro.props;
 		<BaseHead title={title} description={description} imageUrl={cardImage} />
 		<style>
 			main {
+				width: 100%;
 				max-width: 740px;
 				margin: auto;
 				padding: 1.2em 1em 5em;
@@ -123,6 +124,11 @@ const { title, description, pubDate, updatedDate, cardImage } = Astro.props;
 			}
 			.article-footer::before { content: none; }
 
+			@media (max-width: 680px) {
+				body.blog-article :global(.site-header) { position: static; }
+				body.blog-article :global(.site-header__nav) { flex-wrap: wrap; }
+				body.blog-article :global(.site-header__logo) { max-width: 100%; white-space: normal; }
+			}
 			@media (max-width: 720px) {
 				main { padding: 1em 0.8em 3em; }
 				.article-header__body { padding: 1.3em 1.2em; }
@@ -132,7 +138,7 @@ const { title, description, pubDate, updatedDate, cardImage } = Astro.props;
 		</style>
 	</head>
 
-	<body>
+	<body class="blog-article">
 		<Header />
 		<main>
 			<nav class="breadcrumb">
